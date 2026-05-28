@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phishing Website Detection System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="img" aria-label="Cybersecurity icon">
+          <path d="M12 2l7 3v6c0 4.5-2.9 8.6-7 10-4.1-1.4-7-5.5-7-10V5l7-3z"></path>
+          <path d="M12 7.2a2.8 2.8 0 0 0-2.8 2.8v1H8.7v5h6.6v-5h-0.5v-1a2.8 2.8 0 0 0-2.8-2.8zm0 1.6a1.2 1.2 0 0 1 1.2 1.2v1h-2.4v-1A1.2 1.2 0 0 1 12 8.8z"></path>
+        </svg>
+      </div>
+      <div>
+        <h1>Phishing Website Detection System</h1>
+        <p>Simple URL safety checker</p>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <section class="card">
+      <header class="card-header">
+        <h2>Scan a Website URL</h2>
+        <p>Enter a URL below to check if it looks safe or phishing-like.</p>
+      </header>
+
+      <form id="scanForm" class="scan-form">
+        <label for="urlInput">Website URL</label>
+        <div class="input-row">
+          <input
+            type="text"
+            id="urlInput"
+            placeholder="https://example.com"
+            autocomplete="off"
+          >
+          <button id="scanBtn" type="submit">Scan URL</button>
+        </div>
+        <small id="validationMessage" class="validation-message"></small>
+      </form>
+
+      <div id="loadingSection" class="loading-section hidden" aria-live="polite">
+        <p id="loadingMessage">Scanning URL...</p>
+      </div>
+
+      <div id="resultSection" class="result-section hidden">
+        <h3>Result</h3>
+        <p id="resultText" class="result-text"></p>
+        <p class="score-text">Threat score: <strong id="scoreValue">0%</strong></p>
+        <!-- Analysis panel removed per user request -->
+        <button id="resetBtn" type="button" class="secondary-btn">Reset</button>
+      </div>
+
+      <section class="history-section">
+        <div class="history-header">
+          <h3>Recent Scans</h3>
+          <button id="clearHistoryBtn" type="button" class="secondary-btn small-btn">Clear History</button>
+        </div>
+        <ul id="historyList" class="history-list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Phishing Website Detection System</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
